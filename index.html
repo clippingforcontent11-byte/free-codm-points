@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Free CODM Points</title>
+  <style>
+    :root { --ink:#fff; --navy:#24304f; --orange:#e8855a; }
+    * { box-sizing:border-box; }
+    html,body { height:100%; margin:0; }
+    body {
+      display:grid; place-items:center; overflow:hidden;
+      background:linear-gradient(150deg,var(--navy),var(--orange));
+      color:var(--ink); font:700 1.35rem system-ui,sans-serif; text-align:center;
+    }
+    main { width:min(92vw,760px); }
+    button.gift {
+      all:unset; cursor:pointer; font-size:6rem; animation:bounce 1s infinite;
+    }
+    button.gift:focus-visible { outline:3px solid #fff; outline-offset:8px; }
+    @keyframes bounce { 50% { transform:rotate(8deg) scale(1.1); } }
+    .reveal { display:none; }
+    .reveal.visible { display:block; }
+    .reveal h1 { margin:0 0 1rem; }
+    .reveal img { max-width:88vw; max-height:68vh; border:8px solid #fff; border-radius:16px; }
+    i { position:fixed; top:-20px; width:9px; height:15px; animation:fall linear forwards; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="start">
+      <p>Free CODM Points</p>
+      <button class="gift" aria-label="Open the surprise">🎁</button>
+    </section>
+    <section id="reveal" class="reveal" aria-live="polite">
+      <h1>Prank! No points given 😂</h1>
+      <p>Made for laughs.</p>
+    </section>
+  </main>
+  <script>
+    const start = document.querySelector('#start');
+    const reveal = document.querySelector('#reveal');
+    document.querySelector('.gift').addEventListener('click', () => {
+      start.hidden = true;
+      reveal.classList.add('visible');
+      for (let n = 0; n < 90; n++) {
+        const confetti = document.createElement('i');
+        confetti.style.cssText = `left:${Math.random()*100}vw;background:hsl(${n*47},90%,60%);animation-duration:${2+Math.random()*3}s`;
+        document.body.append(confetti);
+      }
+    });
+  <\/script>
+</body>
+</html>
